@@ -19,6 +19,7 @@ app.get('/uploads/:name', asyncHandler(files.download));
 app.use('/api/auth', require('./routes/auth.routes'));
 app.use('/api/categories', require('./routes/categories.routes'));
 app.use('/api/reports', require('./routes/reports.routes'));
+app.use('/api/claims', require('./routes/claims.routes'));
 app.use('/api/users', require('./routes/users.routes'));
 
 app.use(notFound);
