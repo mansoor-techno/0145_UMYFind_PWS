@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.localdb/
+coverage/
+web/dist/
+.vercel/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
