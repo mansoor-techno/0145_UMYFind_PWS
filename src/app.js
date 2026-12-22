@@ -1,0 +1,20 @@
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const env = require('./config/env');
+const { ok } = require('./utils/response');
+const { notFound, errorHandler } = require('./middleware/error');
+
+const app = express();
+
+app.set('trust proxy', env.trustProxy);
+app.use(helmet({ contentSecurityPolicy: false })); // the gateway sets the page policy
+app.use(cors());
+app.use(express.json({ limit: '1mb' }));
+
+app.get('/api/health', (req, res) => ok(res, null, 'UMYFind API is running'));
+
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;
