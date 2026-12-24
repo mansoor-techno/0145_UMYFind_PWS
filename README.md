@@ -6,8 +6,8 @@ Campus lost and found for Universitas Muhammadiyah Yogyakarta: a REST API, a gat
 | --- | --- |
 | Student | Mohammed Mansoor Abdullah Abdo, NIM 20240140145 |
 | Course | Web Service Development 2026 |
-| Website | _add the link after deployment_ |
-| Swagger UI | _website link_ + `/api-docs` |
+| Website | <https://0145-umy-find-pws.vercel.app> |
+| Swagger UI | <https://0145-umy-find-pws.vercel.app/api-docs> |
 | Postman | [postman/UMYFind.postman_collection.json](postman/UMYFind.postman_collection.json) |
 
 ## Technology
@@ -95,5 +95,5 @@ All 40 endpoints are described at `/api-docs`. Every response has the same shape
 - Added saved items to the API, the gateway, Swagger, Postman and automated tests.
 - Built the website for students and admins.
 - Connected the project to PostgreSQL on Neon and tested the main flows there.
-- Prepared the deployment to Vercel. Next: deploy and add the links above.
+- Deployed the website, the gateway and the API to Vercel, in the same region as the database (Singapore).
 - Wrote the SRS for the web version, with the use case diagram and ERD.
