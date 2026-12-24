@@ -20,11 +20,11 @@
     }
   ],
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/index" },
+    { "source": "/api/(.*)", "destination": "/api/index" },
     { "source": "/api-docs", "destination": "/api/index" },
     { "source": "/api-docs.json", "destination": "/api/index" },
-    { "source": "/api-docs/:path*", "destination": "/api/index" },
-    { "source": "/uploads/:path*", "destination": "/api/index" },
+    { "source": "/api-docs/(.*)", "destination": "/api/index" },
+    { "source": "/uploads/(.*)", "destination": "/api/index" },
     { "source": "/gateway/health", "destination": "/api/index" },
     { "source": "/((?!assets/).*)", "destination": "/index.html" }
   ]
