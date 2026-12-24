@@ -14,6 +14,7 @@ import ReportFormPage from './pages/ReportFormPage';
 import { AdminClaimsPage, ClaimDetailPage, EditClaimPage, MyClaimsPage, NewClaimPage } from './pages/ClaimPages';
 import SavedPage from './pages/SavedPage';
 import ProfilePage from './pages/ProfilePage';
+import { CategoriesPage, CategoryFormPage, DashboardPage, UserFormPage, UsersPage } from './pages/AdminPages';
 
 const NotFound = () => <div className="page"><Empty title="Page not found">Go back to the <Link to="/">start page</Link>.</Empty></div>;
 const Crash = () => <div className="page"><Empty title="Something went wrong"><a href="/">Reload UMYFind</a></Empty></div>;
@@ -46,8 +47,15 @@ const router = createBrowserRouter([
         {
           element: <RequireUser role="ADMIN" />,
           children: [
+            { path: '/admin', element: <DashboardPage /> },
             { path: '/admin/reports', element: <AdminReportsPage /> },
             { path: '/admin/claims', element: <AdminClaimsPage /> },
+            { path: '/admin/categories', element: <CategoriesPage /> },
+            { path: '/admin/categories/new', element: <CategoryFormPage /> },
+            { path: '/admin/categories/:id', element: <CategoryFormPage /> },
+            { path: '/admin/users', element: <UsersPage /> },
+            { path: '/admin/users/new', element: <UserFormPage /> },
+            { path: '/admin/users/:id', element: <UserFormPage /> },
           ],
         },
         { path: '*', element: <NotFound /> },
