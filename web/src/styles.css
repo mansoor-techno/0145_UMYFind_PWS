@@ -152,6 +152,8 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .photo-input img + span { position: absolute; bottom: .75rem; padding: .35rem .9rem; border-radius: 8px; background: rgb(10 25 32 / .82); color: #fff; }
 .photo-input.invalid > label { border-color: var(--red); }
 .photo-input .button { justify-self: start; }
+.ai-help { display: grid; gap: .5rem; justify-items: start; }
+.ai-help p { margin: 0; }
 
 .toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.25rem; }
 .search { flex: 1 1 280px; display: flex; align-items: center; gap: .6rem; padding: 0 .9rem; background: var(--surface); border: 1px solid var(--field-line); border-radius: 10px; color: var(--muted); }
