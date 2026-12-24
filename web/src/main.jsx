@@ -1,11 +1,34 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { createBrowserRouter, Link, RouterProvider } from 'react-router-dom';
 import '@fontsource-variable/plus-jakarta-sans';
 import './styles.css';
+import { AuthProvider } from './lib/auth';
+import { ToastProvider } from './lib/toast';
+import Layout, { RequireUser } from './components/Layout';
 import { Empty } from './components/ui';
+import { LoginPage, RegisterPage } from './pages/AuthPages';
+
+const NotFound = () => <div className="page"><Empty title="Page not found">Go back to the <Link to="/">start page</Link>.</Empty></div>;
+const Crash = () => <div className="page"><Empty title="Something went wrong"><a href="/">Reload UMYFind</a></Empty></div>;
+
+const router = createBrowserRouter([
+  { path: '/login', element: <LoginPage />, errorElement: <Crash /> },
+  { path: '/register', element: <RegisterPage />, errorElement: <Crash /> },
+  {
+    element: <RequireUser />,
+    errorElement: <Crash />,
+    children: [{
+      element: <Layout />,
+      children: [
+        { path: '*', element: <NotFound /> },
+      ],
+    }],
+  },
+]);
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <div className="page"><Empty title="UMYFind">The website is being built.</Empty></div>
+    <AuthProvider><ToastProvider><RouterProvider router={router} /></ToastProvider></AuthProvider>
   </StrictMode>,
 );
