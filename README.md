@@ -26,6 +26,10 @@ Node.js 20, Express, PostgreSQL, Sequelize, JWT, bcrypt, Multer, Swagger, Jest a
 
 **Fill with AI:** the student adds a photo and Google Gemini suggests the title, category and description. The student checks them before posting. It is optional and needs `GEMINI_API_KEY`; without it the rest of the system works as usual.
 
+**Admin assistant:** a chat window for the admin that looks up reports, claims, students and categories and prepares one change at a time. It never changes data itself: the admin confirms every change, which then goes through the normal endpoint. NIM, email, phone, proof and photos are not sent to Google.
+
+**Camera:** photos for reports and proof can be taken with the phone or laptop camera. The browser allows this on HTTPS and on localhost.
+
 Also: register, login, refresh and logout, roles, profile and password, report status, dashboard.
 
 ## Structure
@@ -65,14 +69,14 @@ Open http://localhost:4000. The admin is `admin@umyfind.ac.id` with the `ADMIN_P
 ## Deploy to Vercel
 
 1. In Vercel choose **Add New > Project** and import this repository. `vercel.json` holds the build settings.
-2. Add the environment variables `DATABASE_URL`, `JWT_SECRET`, `ACCESS_TOKEN_TTL=15m`, `REFRESH_TOKEN_DAYS=7` and `TRUST_PROXY=1`. Add `GEMINI_API_KEY` for "Fill with AI".
+2. Add the environment variables `DATABASE_URL`, `JWT_SECRET`, `ACCESS_TOKEN_TTL=15m`, `REFRESH_TOKEN_DAYS=7` and `TRUST_PROXY=1`. Add `GEMINI_API_KEY` for "Fill with AI" and the admin assistant.
 3. Deploy, then check `/api/health`, `/api-docs` and the website.
 
 The website, the gateway and the API run in one project. The rate limiters count in memory for each running copy, so the limits are approximate there.
 
 ## API
 
-All 41 endpoints are described at `/api-docs`. Every response has the same shape:
+All 42 endpoints are described at `/api-docs`. Every response has the same shape:
 
 ```json
 { "success": true, "message": "OK", "data": {} }
@@ -100,4 +104,5 @@ All 41 endpoints are described at `/api-docs`. Every response has the same shape
 - Connected the project to PostgreSQL on Neon and tested the main flows there.
 - Deployed the website, the gateway and the API to Vercel, in the same region as the database (Singapore).
 - Added "Fill with AI" to the report form.
+- Added taking photos with the camera, and a chat assistant for the admin.
 - Wrote the SRS for the web version, with the use case diagram and ERD.
