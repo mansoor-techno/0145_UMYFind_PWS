@@ -15,7 +15,7 @@ async function start() {
     console.log(`UMYFind API running on http://${env.host}:${env.port}`);
   });
 
-  // PM2 sends SIGINT on restart: finish open requests, then close the database pool.
+  // On Ctrl+C or a restart: finish open requests, then close the database pool.
   const stop = () => server.close(() => sequelize.close().then(() => process.exit(0)));
   process.on('SIGINT', stop);
   process.on('SIGTERM', stop);

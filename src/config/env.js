@@ -6,9 +6,9 @@ function required(name) {
   return value;
 }
 
-// "1" -> 1 (number of proxies), "loopback,100.64.0.0/10" -> list of trusted addresses
+// "1" -> 1 (number of proxies), "loopback,10.0.0.0/8" -> list of trusted addresses
 function trustProxy(value) {
-  if (!value) return ['loopback', '100.64.0.0/10'];
+  if (!value) return ['loopback'];
   return /^\d+$/.test(value) ? Number(value) : value.split(',').map((s) => s.trim());
 }
 
