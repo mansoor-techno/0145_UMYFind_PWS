@@ -1,4 +1,5 @@
 const reports = require('../services/report.service');
+const ai = require('../services/ai.service');
 const { ok, created } = require('../utils/response');
 const { optionalId, parseId, readOption, readPage, readText } = require('../utils/requests');
 const { isRealDate, REPORT_STATUSES, REPORT_TYPES } = require('../utils/validators');
@@ -26,6 +27,7 @@ const getOne = async (req, res) => ok(res, { report: await reports.get(reportId(
 const create = async (req, res) => created(
   res, { report: await reports.create(req.body, req.file, req.user) }, 'Report created',
 );
+const suggest = async (req, res) => ok(res, { suggestion: await ai.suggestReport(req.file) }, 'Suggestion ready');
 const update = async (req, res) => ok(
   res, { report: await reports.update(reportId(req), req.body, req.file, req.user) }, 'Report updated',
 );
@@ -38,4 +40,4 @@ async function remove(req, res) {
   return ok(res, null, 'Report deleted');
 }
 
-module.exports = { list, mine, getOne, create, update, changeStatus, remove };
+module.exports = { list, mine, getOne, create, suggest, update, changeStatus, remove };

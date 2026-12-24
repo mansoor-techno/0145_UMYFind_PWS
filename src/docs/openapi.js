@@ -49,6 +49,10 @@ const schemas = {
     reporter: object({ id: integer(2), fullName: string('Siti Aminah'), phone: nullable(string('081234567890')) }),
     claimCount: integer(1), approvedClaimCount: integer(0), isOwner: boolean(false),
   }),
+  Suggestion: object({
+    title: string('Black leather wallet'), categoryId: nullable(integer(2)), description: string('Black wallet with a silver zip'),
+    attributes: { type: 'object', additionalProperties: { type: 'string' }, example: { color: 'Black' } },
+  }),
   Claim: object({
     id: integer(1), status: oneOf(CLAIM_STATUSES), proofDescription: string('My student card is in the inner pocket'),
     proofPhotoUrl: nullable(string('/uploads/def.jpg')), contactPhone: string('081234567890'),
@@ -112,7 +116,8 @@ const one = (key, name) => object({ [key]: ref(name) });
 
 const ERRORS = {
   400: 'Validation failed', 401: 'Missing, invalid or expired token', 403: 'Wrong role or not the owner',
-  404: 'Not found', 409: 'Conflict with the current data', 413: 'Upload too large', 429: 'Too many requests',
+  404: 'Not found', 409: 'Conflict with the current data', 413: 'Upload too large', 422: 'The photo shows no clear item', 429: 'Too many requests',
+  503: 'The AI helper is not available',
 };
 const errorResponse = (status) => ({
   description: ERRORS[status], content: { 'application/json': { schema: ref('Error') } },
@@ -176,6 +181,12 @@ const paths = {
     get: endpoint('Reports', 'List and search reports', { params: reportFilters, data: paged('reports', 'Report') }),
     post: endpoint('Reports', 'Create a lost or found report', {
       status: 201, form: reportBody, data: one('report', 'Report'), errors: [413],
+    }),
+  },
+  '/api/reports/suggest': {
+    post: endpoint('Reports', 'Suggest title, category and description from a photo with AI. Nothing is saved.', {
+      form: object({ photo: { type: 'string', format: 'binary', description: 'JPG or PNG, up to 4 MB' } }, ['photo']),
+      data: object({ suggestion: ref('Suggestion') }), errors: [413, 422, 503],
     }),
   },
   '/api/reports/mine': {

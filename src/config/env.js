@@ -24,4 +24,8 @@ module.exports = {
   jwtSecret: required('JWT_SECRET'),
   accessTokenTtl: process.env.ACCESS_TOKEN_TTL || '15m',
   refreshTokenDays: Number(process.env.REFRESH_TOKEN_DAYS || 7),
+  // Optional: without a key only the AI helper is off
+  geminiApiKey: process.env.GEMINI_API_KEY || '',
+  // The second model answers when the first one is busy
+  geminiModels: (process.env.GEMINI_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite').split(','),
 };

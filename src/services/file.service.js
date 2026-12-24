@@ -39,4 +39,4 @@ async function get(name) {
   return file;
 }
 
-module.exports = { store, remove, get, checkImage };
+module.exports = { store, remove, get, checkImage, detectType };
