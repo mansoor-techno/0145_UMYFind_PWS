@@ -8,6 +8,7 @@ import { ToastProvider } from './lib/toast';
 import Layout, { RequireUser } from './components/Layout';
 import { Empty } from './components/ui';
 import { LoginPage, RegisterPage } from './pages/AuthPages';
+import { AdminReportsPage, BrowsePage, MyReportsPage } from './pages/ReportListPages';
 
 const NotFound = () => <div className="page"><Empty title="Page not found">Go back to the <Link to="/">start page</Link>.</Empty></div>;
 const Crash = () => <div className="page"><Empty title="Something went wrong"><a href="/">Reload UMYFind</a></Empty></div>;
@@ -21,6 +22,19 @@ const router = createBrowserRouter([
     children: [{
       element: <Layout />,
       children: [
+        {
+          element: <RequireUser role="STUDENT" />,
+          children: [
+            { path: '/', element: <BrowsePage /> },
+            { path: '/my-reports', element: <MyReportsPage /> },
+          ],
+        },
+        {
+          element: <RequireUser role="ADMIN" />,
+          children: [
+            { path: '/admin/reports', element: <AdminReportsPage /> },
+          ],
+        },
         { path: '*', element: <NotFound /> },
       ],
     }],
