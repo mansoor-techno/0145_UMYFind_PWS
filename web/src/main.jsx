@@ -12,6 +12,8 @@ import { AdminReportsPage, BrowsePage, MyReportsPage } from './pages/ReportListP
 import ReportDetailPage from './pages/ReportDetailPage';
 import ReportFormPage from './pages/ReportFormPage';
 import { AdminClaimsPage, ClaimDetailPage, EditClaimPage, MyClaimsPage, NewClaimPage } from './pages/ClaimPages';
+import SavedPage from './pages/SavedPage';
+import ProfilePage from './pages/ProfilePage';
 
 const NotFound = () => <div className="page"><Empty title="Page not found">Go back to the <Link to="/">start page</Link>.</Empty></div>;
 const Crash = () => <div className="page"><Empty title="Something went wrong"><a href="/">Reload UMYFind</a></Empty></div>;
@@ -28,6 +30,7 @@ const router = createBrowserRouter([
         { path: '/reports/:id', element: <ReportDetailPage /> },
         { path: '/reports/:id/edit', element: <ReportFormPage /> },
         { path: '/claims/:id', element: <ClaimDetailPage /> },
+        { path: '/profile', element: <ProfilePage /> },
         {
           element: <RequireUser role="STUDENT" />,
           children: [
@@ -37,6 +40,7 @@ const router = createBrowserRouter([
             { path: '/reports/:id/claim', element: <NewClaimPage /> },
             { path: '/claims/:id/edit', element: <EditClaimPage /> },
             { path: '/my-claims', element: <MyClaimsPage /> },
+            { path: '/saved', element: <SavedPage /> },
           ],
         },
         {
