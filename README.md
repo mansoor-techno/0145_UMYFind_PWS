@@ -6,61 +6,94 @@ Campus lost and found for Universitas Muhammadiyah Yogyakarta: a REST API, a gat
 | --- | --- |
 | Student | Mohammed Mansoor Abdullah Abdo, NIM 20240140145 |
 | Course | Web Service Development 2026 |
+| Website | _add the link after deployment_ |
+| Swagger UI | _website link_ + `/api-docs` |
+| Postman | [postman/UMYFind.postman_collection.json](postman/UMYFind.postman_collection.json) |
 
 ## Technology
 
 Node.js 20, Express, PostgreSQL, Sequelize, JWT, bcrypt, Multer, Swagger, Jest and Supertest. The website uses React and Vite.
 
-## Progress
+## Features
 
-The system runs on my computer. I am adding it to this repository part by part.
+| Feature | Create | Read | Update | Delete | Search | Who |
+| --- | --- | --- | --- | --- | --- | --- |
+| Item reports | yes | yes | yes | yes | text, type, category, status, dates | Student, Admin |
+| Ownership claims | yes | yes | edit, review | yes | text, status | Student, Admin |
+| Saved items with notes | yes | yes | yes | yes | text | Student |
+| Categories with custom fields | yes | yes | yes | yes | name | Admin |
+| Students | yes | yes | yes | yes | text, active | Admin |
 
-| Part | In this repository |
-| --- | --- |
-| Database: models, migrations, seed | Yes |
-| REST API with automated tests | Yes |
-| Gateway, Swagger UI, Postman | Not yet |
-| Website | Not yet |
-| Deployment | Not yet |
+Also: register, login, refresh and logout, roles, profile and password, report status, dashboard.
 
-### Week of 21 Dec 2026
+## Structure
 
-- Moved the database from MySQL to PostgreSQL with Sequelize, migrations and a seeder.
-- Wrote version 2.0 of the SRS for the web version, with the use case diagram and ERD.
-- Built the API and the website locally.
-- Added the API to this repository: login and tokens, students, categories, reports, claims, saved items, dashboard.
+```
+gateway/       entry point: rate limit, JWT check, routing
+src/routes/        addresses and access rules
+src/controllers/   read the request, send the response
+src/services/      business rules
+src/repositories/  database queries
+src/models/        Sequelize models and relations
+src/middleware/    auth, role, upload, errors
+migrations/  seeders/  tests/  web/  postman/
+api/           entry point for Vercel
+```
 
-## Setup
+## Run it
+
+On Windows keep the project in a short folder such as `C:\projects\0145_UMYFind_PWS`; the test database does not start from very long paths.
 
 ```bash
 npm install
 cp .env.example .env     # then fill in DATABASE_URL, JWT_SECRET and ADMIN_PASSWORD
 npm run db:migrate
 npm run db:seed
-npm start                # API on http://localhost:3000, check /api/health
+npm run build            # builds the website
+npm start                # API on port 3000
+npm run start:gateway    # in a second terminal: http://localhost:4000
 ```
 
-On Windows keep the project in a short folder such as `C:\projects\0145_UMYFind_PWS`; the test database does not start from very long paths.
+Open http://localhost:4000. The admin is `admin@umyfind.ac.id` with the `ADMIN_PASSWORD` you chose. Students register on the website.
 
 ## Test
 
-`npm test` starts a temporary PostgreSQL server, runs the real migrations and removes it afterwards. It never touches the database in `.env`.
+`npm test` starts a temporary PostgreSQL server, runs the real migrations and removes it afterwards. It never touches the database in `.env`. `npm run test:coverage` adds a coverage report.
+
+## Deploy to Vercel
+
+1. In Vercel choose **Add New > Project** and import this repository. `vercel.json` holds the build settings.
+2. Add the environment variables `DATABASE_URL`, `JWT_SECRET`, `ACCESS_TOKEN_TTL=15m`, `REFRESH_TOKEN_DAYS=7` and `TRUST_PROXY=1`.
+3. Deploy, then check `/api/health`, `/api-docs` and the website.
+
+The website, the gateway and the API run in one project. The rate limiter counts in memory for each running copy, so the limit is approximate there.
 
 ## API
 
-| Address | Purpose | Who |
-| --- | --- | --- |
-| `/api/auth` | Register, login, refresh, logout, current user | Everyone |
-| `/api/users` | Own profile and password; manage students | Everyone; Admin |
-| `/api/categories` | Read; create, edit, delete | Everyone; Admin |
-| `/api/reports` | Lost and found reports, search, status | Student, Admin |
-| `/api/claims` | Ownership claims and their review | Student, Admin |
-| `/api/saved-items` | Saved reports with a note | Student |
-| `/api/admin/stats` | Dashboard counters | Admin |
-
-Protected addresses need the header `Authorization: Bearer <access token>`. Every response has the same shape:
+All 40 endpoints are described at `/api-docs`. Every response has the same shape:
 
 ```json
 { "success": true, "message": "OK", "data": {} }
 { "success": false, "message": "Please check the form", "errors": { "email": "Email is required" } }
 ```
+
+| Status | Meaning |
+| --- | --- |
+| 200, 201 | Done, created |
+| 400 | Validation failed |
+| 401, 403 | Not logged in, not allowed |
+| 404 | Not found |
+| 409 | Conflict, for example a duplicate email |
+| 413, 429 | Upload too large, too many requests |
+
+## Weekly progress
+
+### Week of 21 Dec 2026
+
+- Moved the API from MySQL to PostgreSQL with Sequelize, migrations and a seeder.
+- Split the code into routes, controllers, services, repositories and models.
+- Added saved items to the API, the gateway, Swagger, Postman and automated tests.
+- Built the website for students and admins.
+- Connected the project to PostgreSQL on Neon and tested the main flows there.
+- Prepared the deployment to Vercel. Next: deploy and add the links above.
+- Wrote the SRS for the web version, with the use case diagram and ERD.
