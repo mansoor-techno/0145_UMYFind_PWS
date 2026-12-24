@@ -53,6 +53,14 @@ const schemas = {
     title: string('Black leather wallet'), categoryId: nullable(integer(2)), description: string('Black wallet with a silver zip'),
     attributes: { type: 'object', additionalProperties: { type: 'string' }, example: { color: 'Black' } },
   }),
+  AssistantAnswer: object({
+    reply: string('Please check this change and confirm it.'),
+    action: nullable(object({
+      label: string('Close report'), message: string('Report #5 "Blue umbrella" (now OPEN) will be closed.'), danger: boolean(false),
+      method: oneOf(['PATCH', 'PUT', 'POST', 'DELETE']), path: string('/api/reports/5/status'),
+      body: nullable({ type: 'object', example: { status: 'CLOSED' } }),
+    })),
+  }),
   Claim: object({
     id: integer(1), status: oneOf(CLAIM_STATUSES), proofDescription: string('My student card is in the inner pocket'),
     proofPhotoUrl: nullable(string('/uploads/def.jpg')), contactPhone: string('081234567890'),
@@ -302,6 +310,12 @@ const paths = {
 
   '/api/admin/stats': {
     get: endpoint('Admin', 'Dashboard counters and the five newest reports', { data: ref('Stats'), errors: [403] }),
+  },
+  '/api/admin/assistant': {
+    post: endpoint('Admin', 'Chat with the AI assistant. It never changes data: "action" is a request that the admin must confirm.', {
+      body: object({ messages: list(object({ from: oneOf(['admin', 'assistant']), text: string('Which claims are waiting?') })) }, ['messages']),
+      data: ref('AssistantAnswer'), errors: [403, 503],
+    }),
   },
 
   '/uploads/{name}': {
