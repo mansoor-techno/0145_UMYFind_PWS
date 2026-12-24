@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
 import {
   Bookmark, CircleUser, ClipboardCheck, ClipboardList, LayoutDashboard, Plus, Search, Shapes, Users,
 } from 'lucide-react';
 import { useAuth } from '../lib/auth';
+import Assistant from './Assistant';
 
 const STUDENT_LINKS = [
   ['/', 'Browse', Search], ['/my-reports', 'My reports', ClipboardList], ['/my-claims', 'My claims', ClipboardCheck],
@@ -31,6 +33,9 @@ export function RequireUser({ role }) {
 
 export default function Layout() {
   const { user, isAdmin } = useAuth();
+  const [version, setVersion] = useState(0);
+  // Loads the page again after the assistant changed something, but never clears a form.
+  const refresh = () => { if (!document.querySelector('#main form')) setVersion((v) => v + 1); };
   const links = isAdmin ? ADMIN_LINKS : STUDENT_LINKS;
   return (
     <>
@@ -49,7 +54,8 @@ export default function Layout() {
           </div>
         </div>
       </header>
-      <main id="main"><Outlet /></main>
+      <main id="main"><Outlet key={version} /></main>
+      {isAdmin && <Assistant onChanged={refresh} />}
       <ScrollRestoration />
     </>
   );
