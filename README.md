@@ -24,6 +24,8 @@ Node.js 20, Express, PostgreSQL, Sequelize, JWT, bcrypt, Multer, Swagger, Jest a
 | Categories with custom fields | yes | yes | yes | yes | name | Admin |
 | Students | yes | yes | yes | yes | text, active | Admin |
 
+**Fill with AI:** the student adds a photo and Google Gemini suggests the title, category and description. The student checks them before posting. It is optional and needs `GEMINI_API_KEY`; without it the rest of the system works as usual.
+
 Also: register, login, refresh and logout, roles, profile and password, report status, dashboard.
 
 ## Structure
@@ -63,14 +65,14 @@ Open http://localhost:4000. The admin is `admin@umyfind.ac.id` with the `ADMIN_P
 ## Deploy to Vercel
 
 1. In Vercel choose **Add New > Project** and import this repository. `vercel.json` holds the build settings.
-2. Add the environment variables `DATABASE_URL`, `JWT_SECRET`, `ACCESS_TOKEN_TTL=15m`, `REFRESH_TOKEN_DAYS=7` and `TRUST_PROXY=1`.
+2. Add the environment variables `DATABASE_URL`, `JWT_SECRET`, `ACCESS_TOKEN_TTL=15m`, `REFRESH_TOKEN_DAYS=7` and `TRUST_PROXY=1`. Add `GEMINI_API_KEY` for "Fill with AI".
 3. Deploy, then check `/api/health`, `/api-docs` and the website.
 
-The website, the gateway and the API run in one project. The rate limiter counts in memory for each running copy, so the limit is approximate there.
+The website, the gateway and the API run in one project. The rate limiters count in memory for each running copy, so the limits are approximate there.
 
 ## API
 
-All 40 endpoints are described at `/api-docs`. Every response has the same shape:
+All 41 endpoints are described at `/api-docs`. Every response has the same shape:
 
 ```json
 { "success": true, "message": "OK", "data": {} }
@@ -85,6 +87,7 @@ All 40 endpoints are described at `/api-docs`. Every response has the same shape
 | 404 | Not found |
 | 409 | Conflict, for example a duplicate email |
 | 413, 429 | Upload too large, too many requests |
+| 422, 503 | The AI found no item, or the AI helper is not available |
 
 ## Weekly progress
 
@@ -96,4 +99,5 @@ All 40 endpoints are described at `/api-docs`. Every response has the same shape
 - Built the website for students and admins.
 - Connected the project to PostgreSQL on Neon and tested the main flows there.
 - Deployed the website, the gateway and the API to Vercel, in the same region as the database (Singapore).
+- Added "Fill with AI" to the report form.
 - Wrote the SRS for the web version, with the use case diagram and ERD.
